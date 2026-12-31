@@ -1,0 +1,1721 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A211432_IrfanNaufal_DrNorizal_Project2 | Cyber-Commute e-Portfolio</title>
+  <meta name="description" content="TM2213 Mobile Application Programming e-Portfolio by Muhammad Irfan Naufal Bin Zuridi (A211432), Universiti Kebangsaan Malaysia — Cyber-Commute (SDG 11)." />
+  <style>
+    :root {
+      --bg: #020617;
+      --bg-elev: #0f172a;
+      --bg-card: #111c33;
+      --bg-chip: #1e293b;
+      --border: #24324d;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-soft: #cbd5e1;
+      --cyan: #06b6d4;
+      --cyan-soft: rgba(6, 182, 212, 0.14);
+      --lime: #84cc16;
+      --lime-soft: rgba(132, 204, 22, 0.14);
+      --amber: #fd9d24;
+      --amber-soft: rgba(253, 157, 36, 0.15);
+      --coral: #f97316;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --nav-bg: rgba(2, 6, 23, 0.86);
+      --max-w: 1180px;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f8fafc;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --bg-chip: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #334155;
+      --cyan: #0891b2;
+      --cyan-soft: rgba(8, 145, 178, 0.10);
+      --lime: #4d7c0f;
+      --lime-soft: rgba(101, 163, 13, 0.12);
+      --amber: #c26d06;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --coral: #ea580c;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+      --nav-bg: rgba(248, 250, 252, 0.90);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(900px 500px at 10% -5%, rgba(6, 182, 212, 0.12), transparent 60%),
+        radial-gradient(750px 420px at 92% 4%, rgba(253, 157, 36, 0.10), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    img { max-width: 100%; display: block; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--bg-chip);
+      color: var(--cyan);
+      padding: 0.14em 0.42em;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .container {
+      width: min(100% - 2rem, var(--max-w));
+      margin-inline: auto;
+    }
+
+    /* Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 68px;
+      padding: 0.5rem 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--text);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .brand:hover { text-decoration: none; }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--cyan), var(--lime));
+      box-shadow: 0 0 12px rgba(6, 182, 212, 0.55);
+      flex-shrink: 0;
+    }
+
+    .brand small {
+      color: var(--amber);
+      font-weight: 600;
+      font-size: 0.78rem;
+      background: var(--amber-soft);
+      border: 1px solid rgba(253, 157, 36, 0.35);
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+
+    .nav-links a {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.42rem 0.72rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+      background: var(--bg-chip);
+      text-decoration: none;
+    }
+
+    .theme-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--bg-chip);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.42rem 0.82rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+    .theme-btn:hover { border-color: var(--cyan); }
+    .theme-btn:active { transform: scale(0.97); }
+
+    /* Hero / Profile */
+    .hero {
+      padding: 3.2rem 0 2rem;
+    }
+
+    .hero-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 2.2rem;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 2rem;
+      align-items: start;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--amber), var(--cyan), var(--lime));
+    }
+
+    .avatar {
+      width: 112px;
+      height: 112px;
+      border-radius: 24px;
+      display: grid;
+      place-items: center;
+      font-size: 2.1rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #020617;
+      background: linear-gradient(135deg, var(--cyan), var(--lime) 70%, var(--amber));
+      box-shadow: 0 12px 26px rgba(6, 182, 212, 0.28);
+      flex-shrink: 0;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.26rem 0.68rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+    .pill-amber { background: var(--amber-soft); color: var(--amber); border-color: rgba(253, 157, 36, 0.35); }
+    .pill-cyan  { background: var(--cyan-soft); color: var(--cyan); border-color: rgba(6, 182, 212, 0.32); }
+    .pill-lime  { background: var(--lime-soft); color: var(--lime); border-color: rgba(132, 204, 22, 0.32); }
+
+    h1 {
+      margin: 0 0 0.35rem;
+      font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-sub {
+      color: var(--text-muted);
+      margin: 0 0 1rem;
+      font-size: 0.98rem;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 0.75rem 1.25rem;
+      margin: 1rem 0 1.25rem;
+      padding: 1rem 1.15rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .meta-item span {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .meta-item strong {
+      font-size: 0.94rem;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .sdg-quote {
+      margin: 1rem 0 1.25rem;
+      padding: 0.95rem 1.15rem;
+      border-left: 4px solid var(--amber);
+      background: var(--amber-soft);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      color: var(--text);
+      font-weight: 500;
+    }
+    .sdg-quote strong { color: var(--amber); }
+
+    .goals-list {
+      margin: 0.5rem 0 1.35rem;
+      padding-left: 1.2rem;
+      color: var(--text-soft);
+    }
+    .goals-list li { margin-bottom: 0.35rem; }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.58rem 1rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--bg-chip);
+      color: var(--text);
+      text-decoration: none;
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .btn:hover {
+      text-decoration: none;
+      border-color: var(--cyan);
+      transform: translateY(-1px);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #06b6d4, #0891b2);
+      color: #ffffff;
+      border-color: transparent;
+    }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: rgba(253, 157, 36, 0.45);
+    }
+    .btn-lime {
+      background: var(--lime-soft);
+      color: var(--lime);
+      border-color: rgba(132, 204, 22, 0.4);
+    }
+
+    /* Quick stats strip */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 1rem;
+      margin-top: 1.35rem;
+    }
+
+    .stat-box {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.2rem;
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--cyan);
+      line-height: 1.15;
+    }
+    .stat-box:nth-child(2) .stat-num { color: var(--lime); }
+    .stat-box:nth-child(3) .stat-num { color: var(--amber); }
+    .stat-box:nth-child(4) .stat-num { color: var(--coral); }
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 0.25rem;
+    }
+
+    /* Sections */
+    section {
+      padding: 2.6rem 0 0.8rem;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.4rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-kicker {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 800;
+      color: var(--amber);
+      margin-bottom: 0.2rem;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+      letter-spacing: -0.015em;
+    }
+
+    .section-desc {
+      margin: 0.2rem 0 0;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      max-width: 720px;
+    }
+
+    /* Progression Stepper */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .step {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 0.85rem;
+      font-size: 0.82rem;
+    }
+    .step strong {
+      display: block;
+      color: var(--cyan);
+      margin-bottom: 0.12rem;
+    }
+    .step span { color: var(--text-muted); }
+
+    /* Lab & Project Cards */
+    .module-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.55rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .module-card.featured {
+      border-color: rgba(6, 182, 212, 0.45);
+    }
+
+    .module-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .module-title {
+      margin: 0.35rem 0 0;
+      font-size: 1.28rem;
+      line-height: 1.25;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      background: var(--bg-chip);
+      border: 1px solid var(--border);
+      padding: 0.18rem 0.58rem;
+      border-radius: 999px;
+    }
+
+    .module-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1.35rem;
+      align-items: start;
+      margin-bottom: 1.1rem;
+    }
+
+    /* Video Wrapper */
+    .video-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.58rem 0.85rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+    .video-bar a {
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Reflection Box */
+    .reflection {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--cyan);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.15rem;
+    }
+    .reflection.lime { border-left-color: var(--lime); }
+    .reflection.amber { border-left-color: var(--amber); }
+
+    .reflection h4 {
+      margin: 0 0 0.45rem;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--cyan);
+    }
+    .reflection.lime h4 { color: var(--lime); }
+    .reflection.amber h4 { color: var(--amber); }
+
+    .reflection p {
+      margin: 0 0 0.6rem;
+      font-size: 0.93rem;
+      color: var(--text-soft);
+    }
+    .reflection p:last-child { margin-bottom: 0; }
+
+    /* Screenshot Galleries */
+    .gallery-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin: 1rem 0 0.6rem;
+    }
+
+    .shots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .shots-grid.wide-pair {
+      grid-template-columns: minmax(170px, 240px) minmax(260px, 1fr);
+    }
+
+    .shot-card {
+      margin: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: transform 0.16s ease, border-color 0.18s ease;
+    }
+    .shot-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--cyan);
+    }
+
+    .shot-media {
+      background: #020617;
+      display: grid;
+      place-items: center;
+      padding: 0.4rem;
+      min-height: 220px;
+    }
+    html[data-theme="light"] .shot-media {
+      background: #e2e8f0;
+    }
+
+    .shot-media img {
+      max-height: 330px;
+      width: auto;
+      margin-inline: auto;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+
+    .shot-card.landscape .shot-media img {
+      max-height: 330px;
+      width: 100%;
+    }
+
+    .shot-card figcaption {
+      padding: 0.55rem 0.7rem;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      border-top: 1px solid var(--border);
+      line-height: 1.38;
+    }
+    .shot-card figcaption strong {
+      display: block;
+      color: var(--text);
+      font-size: 0.82rem;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 1.5rem;
+      background: var(--bg-elev);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      min-width: 600px;
+    }
+    th, td {
+      padding: 0.78rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    tr:last-child td { border-bottom: 0; }
+    td { color: var(--text-soft); }
+
+    /* Pillars Grid */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 0.85rem;
+      margin: 1rem 0 1.25rem;
+    }
+
+    .pillar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.95rem 1.05rem;
+    }
+    .pillar strong {
+      display: block;
+      color: var(--lime);
+      margin-bottom: 0.25rem;
+      font-size: 0.92rem;
+    }
+    .pillar:nth-child(2) strong { color: var(--amber); }
+    .pillar:nth-child(3) strong { color: var(--cyan); }
+    .pillar:nth-child(4) strong { color: var(--coral); }
+    .pillar p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* Problem Box */
+    .problem-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--amber);
+      border-radius: var(--radius-sm);
+      padding: 0.95rem 1.15rem;
+      margin-bottom: 1.1rem;
+      font-size: 0.93rem;
+      color: var(--text-soft);
+    }
+    .problem-box strong { color: var(--amber); }
+
+    /* Journey Grid */
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1rem;
+    }
+
+    .info-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.35rem;
+    }
+    .info-card h3 {
+      margin: 0 0 0.55rem;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+    .info-card p, .info-card li {
+      font-size: 0.92rem;
+      color: var(--text-soft);
+    }
+    .info-card ul {
+      margin: 0.35rem 0 0;
+      padding-left: 1.15rem;
+    }
+    .info-card li { margin-bottom: 0.38rem; }
+
+    /* Skills Chips */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .skill-group {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.25rem;
+    }
+    .skill-group h3 {
+      margin: 0 0 0.65rem;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--cyan);
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .chip {
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.28rem 0.66rem;
+      border-radius: 8px;
+      background: var(--bg-chip);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    /* References */
+    .ref-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 0.6rem;
+    }
+    .ref-list li {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.72rem 1rem;
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.4rem 1rem;
+    }
+
+    .ai-box {
+      margin-top: 1.15rem;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--lime);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.2rem;
+      font-size: 0.92rem;
+      color: var(--text-soft);
+    }
+    .ai-box strong { color: var(--lime); }
+
+    /* Footer */
+    footer {
+      margin-top: 3rem;
+      border-top: 1px solid var(--border);
+      background: var(--bg-elev);
+      padding: 1.7rem 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(2, 6, 23, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      backdrop-filter: blur(6px);
+    }
+    .lightbox.open { display: flex; }
+
+    .lightbox-inner {
+      max-width: min(960px, 95vw);
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      position: relative;
+    }
+    .lightbox-inner img {
+      max-height: 80vh;
+      max-width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+    }
+    .lightbox-caption {
+      color: #f1f5f9;
+      font-size: 0.92rem;
+      text-align: center;
+      max-width: 720px;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 18px;
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 999px;
+      width: 40px;
+      height: 40px;
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+        padding: 1.5rem;
+      }
+      .module-grid {
+        grid-template-columns: 1fr;
+      }
+      .shots-grid.wide-pair {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .topbar-inner { flex-wrap: wrap; }
+      .nav-links { order: 3; width: 100%; }
+      .module-card { padding: 1.15rem; }
+      .shots-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navigation -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#profile">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Cyber-Commute</span>
+        <small>A211432</small>
+      </a>
+
+      <nav class="nav-links" aria-label="Portfolio sections">
+        <a href="#profile" class="active">Profile</a>
+        <a href="#labs">Labs 1–5</a>
+        <a href="#projects">Projects</a>
+        <a href="#journey">Journey</a>
+        <a href="#skills">Tech Stack</a>
+        <a href="#references">References</a>
+      </nav>
+
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle colour theme">
+        <span id="themeIcon" aria-hidden="true">☀️</span>
+        <span id="themeText">Light</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. Student Profile & Hero -->
+    <section id="profile" class="hero">
+      <div class="hero-card">
+        <div class="avatar" aria-label="Student initials IN">IN</div>
+
+        <div>
+          <div class="pill-row">
+            <span class="pill pill-amber">UN SDG 11 · Target 11.2</span>
+            <span class="pill pill-cyan">TM2213 Mobile App Programming</span>
+            <span class="pill pill-lime">A211432_IrfanNaufal_DrNorizal_Project2</span>
+          </div>
+
+          <h1>Muhammad Irfan Naufal Bin Zuridi</h1>
+          <p class="hero-sub">
+            Undergraduate student at Universiti Kebangsaan Malaysia (UKM) documenting the end-to-end Android development of <strong>Cyber-Commute</strong> — from a single static Jetpack Compose screen in Lab 1 to a connected, persistent, GPS-aware 7-screen application in Project 2.
+          </p>
+
+          <div class="meta-grid">
+            <div class="meta-item">
+              <span>Matric Number</span>
+              <strong>A211432</strong>
+            </div>
+            <div class="meta-item">
+              <span>Programme</span>
+              <strong>Ijazah Sarjana Muda Sains Komputer dengan Kepujian</strong>
+            </div>
+            <div class="meta-item">
+              <span>Instructor / Lecturer</span>
+              <strong>Dr. Norizal</strong>
+            </div>
+            <div class="meta-item">
+              <span>Course &amp; University</span>
+              <strong>TM2213 · UKM Bangi</strong>
+            </div>
+            <div class="meta-item">
+              <span>Student Email</span>
+              <strong><a href="mailto:a211432@siswa.ukm.edu.my">a211432@siswa.ukm.edu.my</a></strong>
+            </div>
+            <div class="meta-item">
+              <span>GitHub</span>
+              <strong><a href="https://github.com/a211432-naufal" target="_blank" rel="noopener">github.com/a211432-naufal</a></strong>
+            </div>
+          </div>
+
+          <div class="sdg-quote">
+            <strong>SDG 11 Focus:</strong> Turning short, petrol-heavy last-mile trips around campus and transit stations into informed, trackable eco-commutes by pairing live weather awareness, GPS hub distance, offline carbon tracking, and community motivation.
+          </div>
+
+          <p style="margin:0.5rem 0 0.2rem; font-weight:700; font-size:0.86rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--cyan);">Learning Goals</p>
+          <ul class="goals-list">
+            <li>Master declarative Android UI design, Material Design 3 theming, and smooth implicit animations with Jetpack Compose.</li>
+            <li>Architect clean multi-screen flows with single-source-of-truth state management using <code>NavHost</code>, <code>ViewModel</code>, and Kotlin <code>StateFlow</code>.</li>
+            <li>Integrate real-world persistence, cloud sync, REST APIs, and hardware sensors (Room SQLite, Firebase Firestore, Retrofit, and GPS) while handling offline and permission edge cases gracefully.</li>
+          </ul>
+
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#projects">Explore Projects 1 &amp; 2</a>
+            <a class="btn btn-amber" href="#labs">View Labs 1–5</a>
+            <a class="btn btn-lime" href="https://github.com/a211432-naufal/A211432_IrfanNaufal_DrNorizal_Project2" target="_blank" rel="noopener">Project 2 Repo ↗</a>
+            <a class="btn" href="https://github.com/a211432-naufal/A211432_IrfanNaufal_DrNorizal_Project1" target="_blank" rel="noopener">Project 1 Repo ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-box">
+          <div class="stat-num">5 Labs</div>
+          <div class="stat-label">UI → State → M3 → Nav → Room</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">7 Screens</div>
+          <div class="stat-label">Up from 5 in Project 1</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">4 Pillars</div>
+          <div class="stat-label">Room · Firestore · API · GPS</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">SDG 11</div>
+          <div class="stat-label">Target 11.2 Sustainable Transport</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Labs 1–5 -->
+    <section id="labs">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Coursework Progression</div>
+          <h2>Lab Submissions (Labs 1–5)</h2>
+          <p class="section-desc">Each lab builds incrementally on the <strong>Cyber-Commute</strong> concept, pairing labelled emulator/Database Inspector screenshots, unlisted YouTube VSR walkthroughs, and grounded reflections.</p>
+        </div>
+      </div>
+
+      <div class="stepper" aria-label="App progression summary">
+        <div class="step"><strong>Lab 1</strong><span>Static Compose UI</span></div>
+        <div class="step"><strong>Lab 2</strong><span>State &amp; Input</span></div>
+        <div class="step"><strong>Lab 3</strong><span>Material 3 &amp; Motion</span></div>
+        <div class="step"><strong>Lab 4</strong><span>NavHost &amp; ViewModel</span></div>
+        <div class="step"><strong>Lab 5</strong><span>Room SQLite DB</span></div>
+        <div class="step"><strong>Project 1</strong><span>5-Screen StateFlow</span></div>
+        <div class="step"><strong>Project 2</strong><span>7-Screen Connected</span></div>
+      </div>
+
+      <!-- Lab 1 -->
+      <article class="module-card" id="lab1">
+        <div class="module-head">
+          <div>
+            <span class="pill pill-cyan">Lab 1 · Static UI</span>
+            <h3 class="module-title">Cyber-Commute Foundation &amp; Transit Hub Layout</h3>
+          </div>
+          <div class="tag-row">
+            <span class="tag">Jetpack Compose</span>
+            <span class="tag">Box / Column / Row</span>
+            <span class="tag">SDG 11 Concept</span>
+          </div>
+        </div>
+
+        <div class="module-grid">
+          <div class="video-box">
+            <div class="video-frame">
+              <iframe src="https://www.youtube.com/embed/Gq8CwZtZaRU?rel=0" title="Lab 1 UI — Cyber-Commute" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-bar">
+              <span>YouTube (Unlisted) · Lab 1 Demo</span>
+              <a href="https://youtu.be/Gq8CwZtZaRU" target="_blank" rel="noopener">Open on YouTube ↗</a>
+            </div>
+          </div>
+
+          <div class="reflection">
+            <h4>What I Built &amp; Reflection</h4>
+            <p>Established the <strong>Cyber-Commute</strong> SDG 11 identity inside package <code>com.example.a211432_drnorizal_lab1</code> using a full-screen map background (<code>R.drawable.map</code>), top search bar, floating scan/target buttons, and a 2×3 micro-mobility service grid.</p>
+            <p><strong>Key takeaway &amp; challenge:</strong> Moving from mental XML-style layouts to declarative Compose meant learning how <code>Box</code>, <code>Column</code>, and <code>Row</code> modifiers control layering and spacing. Ordering modifiers carefully (for padding, alignment, and background clips) made the overlay cards sit cleanly over the map without crowding smaller screens.</p>
+          </div>
+        </div>
+
+        <div class="gallery-label">Screenshot (Click to zoom)</div>
+        <div class="shots-grid">
+          <figure class="shot-card">
+            <div class="shot-media">
+              <img src="./screenshots/lab1_ui.png" alt="Lab 1 static Cyber-Commute UI hub" loading="lazy" />
+            </div>
+            <figcaption><strong>Lab 1 — Static Hub UI</strong>Map backdrop, top search bar, floating controls, and 2×3 micro-mobility grid.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- Lab 2 -->
+      <article class="module-card" id="lab2">
+        <div class="module-head">
+          <div>
+            <span class="pill pill-cyan">Lab 2 · Interaction</span>
+            <h3 class="module-title">Interactive Destination Input &amp; Compose State</h3>
+          </div>
+          <div class="tag-row">
+            <span class="tag">remember</span>
+            <span class="tag">mutableStateOf</span>
+            <span class="tag">OutlinedTextField</span>
+          </div>
+        </div>
+
+        <div class="module-grid">
+          <div class="video-box">
+            <div class="video-frame">
+              <iframe src="https://www.youtube.com/embed/2v0T2oSCT5c?rel=0" title="Lab 2 Interaction — Cyber-Commute" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-bar">
+              <span>YouTube (Unlisted) · Lab 2 Demo</span>
+              <a href="https://youtu.be/2v0T2oSCT5c" target="_blank" rel="noopener">Open on YouTube ↗</a>
+            </div>
+          </div>
+
+          <div class="reflection">
+            <h4>What I Built &amp; Reflection</h4>
+            <p>Upgraded the Lab 1 search header into an interactive control by adding <code>OutlinedTextField</code> and a <strong>Set</strong> button backed by two state variables: <code>destinationInput</code> and <code>activeDestination</code> (defaulting to <em>UKM Bangi Hub</em>), alongside my visible matric number <strong>A211432</strong>.</p>
+            <p><strong>Key takeaway &amp; challenge:</strong> Understanding recomposition was the turning point here. Regular Kotlin variables reset whenever Compose redraws the screen, so wrapping values in <code>remember { mutableStateOf(...) }</code> let typing stay responsive while clicking <strong>Set</strong> dynamically updated the target label and cleared the text box.</p>
+          </div>
+        </div>
+
+        <div class="gallery-label">Screenshot (Click to zoom)</div>
+        <div class="shots-grid">
+          <figure class="shot-card">
+            <div class="shot-media">
+              <img src="./screenshots/lab2_interact.png" alt="Lab 2 interactive destination update" loading="lazy" />
+            </div>
+            <figcaption><strong>Lab 2 — Interactive State</strong>Updated target destination triggered via <code>OutlinedTextField</code> &amp; <strong>Set</strong> button.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- Lab 3 -->
+      <article class="module-card" id="lab3">
+        <div class="module-head">
+          <div>
+            <span class="pill pill-cyan">Lab 3 · Material Design 3</span>
+            <h3 class="module-title">Custom Dark Palette, Validation &amp; Expandable Animations</h3>
+          </div>
+          <div class="tag-row">
+            <span class="tag">Material 3</span>
+            <span class="tag">ElevatedCard</span>
+            <span class="tag">animateContentSize</span>
+            <span class="tag">animateFloatAsState</span>
+          </div>
+        </div>
+
+        <div class="module-grid">
+          <div class="video-box">
+            <div class="video-frame">
+              <iframe src="https://www.youtube.com/embed/4kso0__a_rw?rel=0" title="Lab 3 Material Design — Cyber-Commute" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-bar">
+              <span>YouTube (Unlisted) · Lab 3 Demo</span>
+              <a href="https://youtu.be/4kso0__a_rw" target="_blank" rel="noopener">Open on YouTube ↗</a>
+            </div>
+          </div>
+
+          <div class="reflection lime">
+            <h4>What I Built &amp; Reflection</h4>
+            <p>Organized styling into <code>Color.kt</code>, <code>Type.kt</code>, <code>Theme.kt</code>, and <code>MainActivity.kt</code> under a custom Material 3 <code>darkColorScheme</code> (<code>Obsidian #020617</code>, <code>Slate #0F172A</code>, <code>Neon Cyan #06B6D4</code>, <code>Vivid Lime #84CC16</code>), wrapped surfaces in <code>ElevatedCard</code> / <code>Card</code>, added blank-input validation, and implemented an expandable bottom metrics panel.</p>
+            <p><strong>Key takeaway &amp; challenge:</strong> Combining <code>.animateContentSize()</code> with <code>animateFloatAsState</code> for the 180° rotating handle arrow turned abrupt layout jumps into smooth transitions. Separating colors into theme tokens also made visual consistency effortless in later projects.</p>
+          </div>
+        </div>
+
+        <div class="gallery-label">Screenshots — Collapsed vs Expanded State (Click to zoom)</div>
+        <div class="shots-grid">
+          <figure class="shot-card">
+            <div class="shot-media">
+              <img src="./screenshots/lab3_material.png" alt="Lab 3 Material Design 3 collapsed state" loading="lazy" />
+            </div>
+            <figcaption><strong>Material 3 Theme (Collapsed)</strong>Custom dark palette with <code>ElevatedCard</code> header and transit panel.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <div class="shot-media">
+              <img src="./screenshots/lab3_expanded.png" alt="Lab 3 animated expanded bottom panel" loading="lazy" />
+            </div>
+            <figcaption><strong>Animation (Expanded)</strong>Smooth height transition via <code>animateContentSize()</code> and rotated arrow.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- Lab 4 -->
+      <article class="module-card" id="lab4">
+        <div class="module-head">
+          <div>
+            <span class="pill pill-cyan">Lab 4 · Navigation &amp; ViewModel</span>
+            <h3 class="module-title">3-Screen Flow with NavHost &amp; StateFlow</h3>
+          </div>
+          <div class="tag-row">
+            <span class="tag">NavHost</span>
+            <span class="tag">CommuteViewModel</span>
+            <span class="tag">StateFlow</span>
+          </div>
+        </div>
+
+        <div class="module-grid">
+          <div class="video-box">
+            <div class="video-frame">
+              <iframe src="https://www.youtube.com/embed/xt5_iIsmFN4?rel=0" title="Lab 4 Navigation — Cyber-Commute" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-bar">
+              <span>YouTube (Unlisted) · Lab 4 Demo</span>
+              <a href="https://youtu.be/xt5_iIsmFN4" target="_blank" rel="noopener">Open on YouTube ↗</a>
+            </div>
+          </div>
+
+          <div class="reflection">
+            <h4>What I Built &amp; Reflection</h4>
+            <p>Shifted from a single-screen layout to a 3-screen navigation graph (<code>"home"</code> → <code>"book"</code> → <code>"confirm"</code>) using <code>NavHost</code> and <code>NavController</code>. Introduced the <code>CommuteTrip</code> data class and hoisted trip state into <code>CommuteViewModel</code> using <code>StateFlow</code> so screens observe updates via <code>collectAsState()</code>.</p>
+            <p><strong>Key takeaway &amp; challenge:</strong> Preserving the Lab 3 map-hub visual feel while restructuring into three screens was the trickiest design balance. Moving state out of local <code>remember</code> blocks into a shared ViewModel taught me how single-source-of-truth state survives navigation and screen rotation cleanly.</p>
+          </div>
+        </div>
+
+        <div class="gallery-label">Screenshots — 3-Screen Navigation Flow (Click to zoom)</div>
+        <div class="shots-grid">
+          <figure class="shot-card">
+            <div class="shot-media">
+              <img src="./screenshots/lab4_home.png" alt="Lab 4 home hub screen" loading="lazy" />
+            </div>
+            <figcaption><strong>Screen 1 — <code>home</code></strong>Map hub displaying <code>A211432</code> and active trip state from ViewModel.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <div class="shot-media">
+              <img src="./screenshots/lab4_book.png" alt="Lab 4 booking configuration screen" loading="lazy" />
+            </div>
+            <figcaption><strong>Screen 2 — <code>book</code></strong>Origin, destination, and micro-mobility mode selector.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <div class="shot-media">
+              <img src="./screenshots/lab4_confirm.png" alt="Lab 4 confirmation CO2 summary screen" loading="lazy" />
+            </div>
+            <figcaption><strong>Screen 3 — <code>confirm</code></strong>Summary view displaying calculated CO₂ offset metrics.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- Lab 5 -->
+      <article class="module-card" id="lab5">
+        <div class="module-head">
+          <div>
+            <span class="pill pill-cyan">Lab 5 · Local Persistence</span>
+            <h3 class="module-title">Room SQLite Database &amp; Offline Trip Storage</h3>
+          </div>
+          <div class="tag-row">
+            <span class="tag">Room SQLite</span>
+            <span class="tag">DAO &amp; Repository</span>
+            <span class="tag">AndroidViewModel</span>
+            <span class="tag">Flow</span>
+          </div>
+        </div>
+
+        <div class="module-grid">
+          <div class="video-box">
+            <div class="video-frame">
+              <iframe src="https://www.youtube.com/embed/Plx6QuJfqE0?rel=0" title="Lab 5 Room Database — Cyber-Commute" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-bar">
+              <span>YouTube (Unlisted) · Lab 5 Demo</span>
+              <a href="https://youtu.be/Plx6QuJfqE0" target="_blank" rel="noopener">Open on YouTube ↗</a>
+            </div>
+          </div>
+
+          <div class="reflection amber">
+            <h4>What I Built &amp; Reflection</h4>
+            <p>Added offline persistence to the 3-screen Lab 4 flow using all four Room layers: <code>CommuteTripEntity</code> (<code>commute_trips</code> table), <code>CommuteTripDao</code> (<code>@Insert</code>, <code>@Delete</code>, reactive <code>Flow</code> query), <code>CyberCommuteDatabase</code> singleton (<code>cyber_commute_database</code>), and <code>CommuteRepository</code> bridged through <code>AndroidViewModel(application)</code>.</p>
+            <p><strong>Key takeaway &amp; challenge:</strong> Two real debugging moments solidified my understanding here: accidentally pasting <code>MainActivity.kt</code> code into <code>CommuteViewModel.kt</code> (causing 49 redeclaration errors until properly separated), and hitting KSP's <code>unexpected jvm signature V</code> error because Room <code>2.6.1</code> clashed with Kotlin <code>2.2+</code> metadata until upgraded. Seeing saved rows survive a force-close and appear in Database Inspector made the persistence architecture click.</p>
+          </div>
+        </div>
+
+        <div class="gallery-label">Screenshots — Persistent UI &amp; Database Inspector (Click to zoom)</div>
+        <div class="shots-grid wide-pair">
+          <figure class="shot-card">
+            <div class="shot-media">
+              <img src="./screenshots/lab5_room.png" alt="Lab 5 saved trips loaded from Room" loading="lazy" />
+            </div>
+            <figcaption><strong>App UI (Post-Restart)</strong>Saved Room trips and cumulative CO₂ badge persisting after closing the app.</figcaption>
+          </figure>
+          <figure class="shot-card landscape">
+            <div class="shot-media">
+              <img src="./screenshots/lab5_db_inspector.png" alt="Android Studio Database Inspector showing commute_trips" loading="lazy" />
+            </div>
+            <figcaption><strong>Database Inspector Verification</strong>Rows inside <code>cyber_commute_database → commute_trips</code> verified directly in Android Studio.</figcaption>
+          </figure>
+        </div>
+      </article>
+    </section>
+
+    <!-- 3. Projects 1 & 2 -->
+    <section id="projects">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Capstone Applications</div>
+          <h2>Cyber-Commute: Project 1 vs Project 2</h2>
+          <p class="section-desc">How the standalone 5-screen in-memory prototype evolved into a 7-screen connected, persistent, and location-aware SDG 11 application.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Aspect</th>
+              <th>Project 1 (In-Memory Prototype)</th>
+              <th>Project 2 (Connected Final Build)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Screens</strong></td>
+              <td>5 screens (<code>home</code>, <code>book</code>, <code>confirm</code>, <code>tickets</code>, <code>detail/{tripId}</code>)</td>
+              <td>7 screens (adds <code>community</code> &amp; <code>ecolive</code>)</td>
+            </tr>
+            <tr>
+              <td><strong>Local Storage</strong></td>
+              <td>None — RAM only via <code>StateFlow</code> (<code>loggedTrips</code>)</td>
+              <td>Room SQLite (<code>cyber_commute_database</code>, <code>commute_trips</code>)</td>
+            </tr>
+            <tr>
+              <td><strong>Cloud Backend</strong></td>
+              <td>None</td>
+              <td>Firebase Firestore (<code>community_trips</code> live feed)</td>
+            </tr>
+            <tr>
+              <td><strong>Web API</strong></td>
+              <td>None</td>
+              <td>Retrofit 2 + Gson calling Open-Meteo (no API key)</td>
+            </tr>
+            <tr>
+              <td><strong>Hardware Sensor</strong></td>
+              <td>None</td>
+              <td>GPS via <code>FusedLocationProviderClient</code> + runtime permissions</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Project 1 -->
+      <article class="module-card" id="project1">
+        <div class="module-head">
+          <div>
+            <span class="pill pill-amber">Project 1 · 5-Screen Prototype</span>
+            <h3 class="module-title">Cyber-Commute — Multi-Screen CO₂ Trip Tracker</h3>
+          </div>
+          <a class="btn" href="https://github.com/a211432-naufal/A211432_IrfanNaufal_DrNorizal_Project1" target="_blank" rel="noopener">GitHub Repo ↗</a>
+        </div>
+
+        <div class="problem-box">
+          <strong>SDG 11 Problem Statement (Target 11.2):</strong> Short-distance campus and urban commuters frequently rely on private petrol vehicles for last-mile travel to transit stations such as KTM Bangi, worsening local congestion and emissions. Cyber-Commute gives commuters one unified multi-screen tool to plan micro-mobility trips, estimate CO₂ saved versus a petrol car, and track confirmed eco-tickets.
+        </div>
+
+        <div class="module-grid">
+          <div class="video-box">
+            <div class="video-frame">
+              <iframe src="https://www.youtube.com/embed/1dqKTJ02eO8?rel=0" title="Project 1 VSR — Cyber-Commute" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-bar">
+              <span>YouTube (Unlisted) · Project 1 VSR</span>
+              <a href="https://youtu.be/1dqKTJ02eO8" target="_blank" rel="noopener">Open on YouTube ↗</a>
+            </div>
+          </div>
+
+          <div class="reflection">
+            <h4>Architecture &amp; Lessons Learned</h4>
+            <p>Expanded the 3-screen Lab 4 foundation into 5 routes while strictly keeping state in memory using <code>CommuteViewModel</code> + <code>StateFlow</code> (<code>activeTrip</code> and <code>loggedTrips</code>). Added a <code>LazyColumn</code> ticket history screen and route arguments (<code>detail/{tripId}</code>) so deleting a ticket dynamically recalculates the total CO₂ counter back on <code>home</code>.</p>
+            <p><strong>Key lesson:</strong> Passing route IDs cleanly via <code>navArgument("tripId")</code> and mutating immutable lists inside <code>StateFlow</code> prevented stale UI bugs across screens—while also highlighting the obvious limitation of RAM-only storage whenever the app restarts, motivating Lab 5 and Project 2.</p>
+          </div>
+        </div>
+
+        <div class="gallery-label">All 5 Screens — Project 1 (Click to zoom)</div>
+        <div class="shots-grid">
+          <figure class="shot-card">
+            <div class="shot-media"><img src="./screenshots/p1_home.png" alt="Project 1 Home screen" loading="lazy" /></div>
+            <figcaption><strong>1. <code>home</code></strong>Map hub, <code>A211432</code>, CO₂ total badge &amp; service grid.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <div class="shot-media"><img src="./screenshots/p1_book.png" alt="Project 1 Booking screen" loading="lazy" /></div>
+            <figcaption><strong>2. <code>book</code></strong>Route, distance (km), and micro-mobility mode input.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <div class="shot-media"><img src="./screenshots/p1_confirm.png" alt="Project 1 Confirmation screen" loading="lazy" /></div>
+            <figcaption><strong>3. <code>confirm</code></strong>Calculated CO₂ savings &amp; add-ticket action.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <div class="shot-media"><img src="./screenshots/p1_tickets.png" alt="Project 1 Tickets history screen" loading="lazy" /></div>
+            <figcaption><strong>4. <code>tickets</code></strong>Confirmed trips rendered from in-memory <code>StateFlow</code>.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <div class="shot-media"><img src="./screenshots/p1_detail.png" alt="Project 1 Trip detail screen" loading="lazy" /></div>
+            <figcaption><strong>5. <code>detail/{tripId}</code></strong>Trip breakdown and cancel/delete mutation.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- Project 2 -->
+      <article class="module-card featured" id="project2">
+        <div class="module-head">
+          <div>
+            <span class="pill pill-lime">Project 2 · Final Connected App</span>
+            <h3 class="module-title">Cyber-Commute — 7-Screen Persistent, Cloud, API &amp; GPS App</h3>
+          </div>
+          <a class="btn btn-primary" href="https://github.com/a211432-naufal/A211432_IrfanNaufal_DrNorizal_Project2" target="_blank" rel="noopener">GitHub Repo ↗</a>
+        </div>
+
+        <div class="problem-box">
+          <strong>SDG 11 Upgrade:</strong> Built from scratch for Project 2, Cyber-Commute solves four real-world barriers to sustainable commuting: trips no longer vanish on restart (<strong>Room</strong>), commuters can see live peer eco-impact for motivation (<strong>Firebase Firestore</strong>), rain/wind/heat conditions inform safer travel choices (<strong>Open-Meteo API</strong>), and live coordinates estimate distance to nearby UKM/KTM Bangi hubs (<strong>GPS</strong>).
+        </div>
+
+        <div class="pillars-grid">
+          <div class="pillar">
+            <strong>1. Room Local Persistence</strong>
+            <p><code>CommuteTripEntity</code>, <code>CommuteTripDao</code>, <code>CyberCommuteDatabase</code>, and <code>CommuteRepository</code> store personal trips offline in <code>commute_trips</code>.</p>
+          </div>
+          <div class="pillar">
+            <strong>2. Firebase Firestore Cloud</strong>
+            <p><code>CommunityRepository</code> pushes anonymized eco-trips to <code>community_trips</code> and listens live via <code>addSnapshotListener</code> + <code>callbackFlow</code>.</p>
+          </div>
+          <div class="pillar">
+            <strong>3. Retrofit + Open-Meteo API</strong>
+            <p><code>WeatherApiService</code> fetches live temperature, humidity, precipitation, and wind speed (no API key) to generate commute advice.</p>
+          </div>
+          <div class="pillar">
+            <strong>4. GPS Location Sensor</strong>
+            <p><code>FusedLocationProviderClient</code> with runtime fine/coarse location permissions populates trip coordinates and calculates hub distances.</p>
+          </div>
+        </div>
+
+        <div class="module-grid">
+          <div class="video-box">
+            <div class="video-frame">
+              <iframe src="https://www.youtube.com/embed/xIZQ9nfqzeY?rel=0" title="Project 2 VSR — Cyber-Commute" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-bar">
+              <span>YouTube (Unlisted) · Project 2 VSR</span>
+              <a href="https://youtu.be/xIZQ9nfqzeY" target="_blank" rel="noopener">Open on YouTube ↗</a>
+            </div>
+          </div>
+
+          <div class="reflection lime">
+            <h4>Key Challenges &amp; Lessons Learned</h4>
+            <p>The steepest hurdle was toolchain compatibility on <strong>AGP 9 + Kotlin 2.2.10</strong>: KSP initially failed configuration because AGP 9 blocked legacy <code>kotlin.sourceSets</code> (solved by adding <code>android.disallowKotlinSourceSets=false</code> in <code>gradle.properties</code>), followed by <code>unexpected jvm signature V</code> on <code>:app:kspDebugKotlin</code> (fixed by bumping Room from <code>2.6.1</code> to <code>2.8.5</code>).</p>
+            <p>Testing internet loss also clarified real-world resilience: Room saves locally with zero internet, Firestore serves cached feeds and queues offline writes automatically, and Retrofit wraps calls in exception handling so weather outages show a clear offline message instead of crashing.</p>
+          </div>
+        </div>
+
+        <div class="gallery-label">All 7 Screens — Project 2 (Click to zoom)</div>
+        <div class="shots-grid">
+          <figure class="shot-card">
+            <div class="shot-media"><img src="./screenshots/p2_home.png" alt="Project 2 Home screen with weather banner" loading="lazy" /></div>
+            <figcaption><strong>1. <code>home</code></strong>Map hub with live Open-Meteo weather banner &amp; nav bar.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <div class="shot-media"><img src="./screenshots/p2_book.png" alt="Project 2 Booking screen with GPS" loading="lazy" /></div>
+            <figcaption><strong>2. <code>book</code></strong>Trip planner with <em>Use My Current GPS Location</em> coordinates.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <div class="shot-media"><img src="./screenshots/p2_confirm.png" alt="Project 2 Confirm screen with share toggle" loading="lazy" /></div>
+            <figcaption><strong>3. <code>confirm</code></strong>CO₂ summary saving to Room + optional Firestore share.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <div class="shot-media"><img src="./screenshots/p2_tickets.png" alt="Project 2 offline tickets screen" loading="lazy" /></div>
+            <figcaption><strong>4. <code>tickets</code></strong>Personal offline trip history synced from Room SQLite.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <div class="shot-media"><img src="./screenshots/p2_detail.png" alt="Project 2 trip detail screen" loading="lazy" /></div>
+            <figcaption><strong>5. <code>detail/{tripId}</code></strong>Saved Room carbon breakdown with delete action.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <div class="shot-media"><img src="./screenshots/p2_community.png" alt="Project 2 community Firestore feed" loading="lazy" /></div>
+            <figcaption><strong>6. <code>community</code></strong>Real-time Firebase Firestore leaderboard &amp; shared trips.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <div class="shot-media"><img src="./screenshots/p2_ecolive.png" alt="Project 2 Eco Live weather and GPS screen" loading="lazy" /></div>
+            <figcaption><strong>7. <code>ecolive</code></strong>Live Open-Meteo weather advice &amp; GPS transit hub distances.</figcaption>
+          </figure>
+        </div>
+      </article>
+    </section>
+
+    <!-- 4. Reflection & Learning Journey -->
+    <section id="journey">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Synthesis</div>
+          <h2>Reflection &amp; Learning Journey</h2>
+          <p class="section-desc">How my mobile engineering approach matured from arranging static composables in Lab 1 to shipping a resilient multi-source Android architecture in Project 2.</p>
+        </div>
+      </div>
+
+      <div class="cards-3">
+        <div class="info-card">
+          <h3>Growth: Lab 1 → Project 2</h3>
+          <ul>
+            <li><strong>UI to Architecture:</strong> Started by styling a single static map overlay (Lab 1) and ended managing 6 dedicated <code>data/</code> classes, reactive <code>Flow</code> pipelines, and 7 composable routes (Project 2).</li>
+            <li><strong>State Maturity:</strong> Progressed from local <code>remember { mutableStateOf(...) }</code> (Lab 2), to hoisted <code>ViewModel</code> + <code>StateFlow</code> (Lab 4 / Project 1), to persistent SQLite + real-time cloud listeners (Lab 5 / Project 2).</li>
+            <li><strong>Debugging Discipline:</strong> Learned to inspect root causes in Build Output, Merged Manifest, and Database Inspector rather than guessing.</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h3>Key Technical Hurdles Solved</h3>
+          <ul>
+            <li><strong>AGP 9 + KSP Source Sets:</strong> Resolved blocked KSP generated source folders by adding <code>android.disallowKotlinSourceSets=false</code> to <code>gradle.properties</code>.</li>
+            <li><strong>Room/Kotlin Compatibility:</strong> Fixed <code>unexpected jvm signature V</code> metadata failures by upgrading Room to <code>2.8.5</code> alongside Kotlin <code>2.2.10</code>.</li>
+            <li><strong>Permissions &amp; Offline State:</strong> Configured runtime <code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code> checks, Firestore rules awareness, and non-crashing offline error states for Retrofit.</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h3>SDG 11 Impact &amp; Next Steps</h3>
+          <ul>
+            <li><strong>Measurable Habits:</strong> Turning each short trip into visible kg of CO₂ saved helps commuters compare e-scooters, bikes, and shuttles against petrol cars tangibly.</li>
+            <li><strong>Context-Aware Travel:</strong> Combining weather advice (Open-Meteo) and GPS hub distance addresses real barriers like rain or unfamiliar station proximity.</li>
+            <li><strong>Future Hardening:</strong> Adding Firebase Authentication with locked production Firestore rules (replacing time-limited Test mode) and offline weather caching.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Skills & Tech Stack -->
+    <section id="skills">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Capabilities</div>
+          <h2>Skills &amp; Tech Stack</h2>
+        </div>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h3>Language &amp; UI</h3>
+          <div class="chips">
+            <span class="chip">Kotlin</span>
+            <span class="chip">Jetpack Compose</span>
+            <span class="chip">Material Design 3</span>
+            <span class="chip">Material Icons Extended</span>
+            <span class="chip">Compose Animations</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3>Architecture &amp; State</h3>
+          <div class="chips">
+            <span class="chip">MVVM Pattern</span>
+            <span class="chip">Navigation Compose (NavHost)</span>
+            <span class="chip">ViewModel / AndroidViewModel</span>
+            <span class="chip">StateFlow &amp; Flow</span>
+            <span class="chip">Kotlin Coroutines</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3>Data, Cloud &amp; API</h3>
+          <div class="chips">
+            <span class="chip">Room SQLite (2.8.5)</span>
+            <span class="chip">KSP Compiler</span>
+            <span class="chip">Firebase Cloud Firestore</span>
+            <span class="chip">Retrofit 2 + Gson</span>
+            <span class="chip">Open-Meteo REST API</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3>Sensors &amp; Tooling</h3>
+          <div class="chips">
+            <span class="chip">FusedLocationProviderClient</span>
+            <span class="chip">Runtime Permissions</span>
+            <span class="chip">Android Studio &amp; Gradle DSL</span>
+            <span class="chip">Database Inspector</span>
+            <span class="chip">Git, GitHub &amp; Pages</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Resources, References & AI Acknowledgement -->
+    <section id="references">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Documentation &amp; Transparency</div>
+          <h2>Resources, Repositories &amp; References</h2>
+        </div>
+      </div>
+
+      <ul class="ref-list">
+        <li>
+          <span><strong>Project 2 Repository</strong> — Full 7-screen Android Studio source code &amp; README</span>
+          <a href="https://github.com/a211432-naufal/A211432_IrfanNaufal_DrNorizal_Project2" target="_blank" rel="noopener">A211432_IrfanNaufal_DrNorizal_Project2 ↗</a>
+        </li>
+        <li>
+          <span><strong>Project 1 Repository</strong> — 5-screen in-memory prototype &amp; README</span>
+          <a href="https://github.com/a211432-naufal/A211432_IrfanNaufal_DrNorizal_Project1" target="_blank" rel="noopener">A211432_IrfanNaufal_DrNorizal_Project1 ↗</a>
+        </li>
+        <li>
+          <span><strong>e-Portfolio Repository</strong> — GitHub Pages site source &amp; screenshots</span>
+          <a href="https://github.com/a211432-naufal/eportfolio" target="_blank" rel="noopener">a211432-naufal/eportfolio ↗</a>
+        </li>
+        <li>
+          <span><strong>Open-Meteo Weather API</strong> — Free live weather forecast endpoint (no API key)</span>
+          <a href="https://open-meteo.com/en/docs" target="_blank" rel="noopener">open-meteo.com/en/docs ↗</a>
+        </li>
+        <li>
+          <span><strong>Android Developers — Jetpack Compose, Navigation &amp; Room</strong></span>
+          <a href="https://developer.android.com/compose" target="_blank" rel="noopener">developer.android.com ↗</a>
+        </li>
+        <li>
+          <span><strong>Firebase Cloud Firestore for Android</strong> — Real-time NoSQL cloud database</span>
+          <a href="https://firebase.google.com/docs/firestore" target="_blank" rel="noopener">firebase.google.com/docs/firestore ↗</a>
+        </li>
+        <li>
+          <span><strong>Square Retrofit</strong> — Type-safe HTTP client for Android &amp; Kotlin</span>
+          <a href="https://square.github.io/retrofit/" target="_blank" rel="noopener">square.github.io/retrofit ↗</a>
+        </li>
+        <li>
+          <span><strong>Google Play Services Location</strong> — <code>FusedLocationProviderClient</code> docs</span>
+          <a href="https://developers.google.com/android/reference/com/google/android/gms/location/FusedLocationProviderClient" target="_blank" rel="noopener">developers.google.com ↗</a>
+        </li>
+        <li>
+          <span><strong>UN Sustainable Development Goal 11</strong> — Sustainable Cities &amp; Communities (Target 11.2)</span>
+          <a href="https://sdgs.un.org/goals/goal11" target="_blank" rel="noopener">sdgs.un.org/goals/goal11 ↗</a>
+        </li>
+      </ul>
+
+      <div class="ai-box">
+        <strong>AI Assistance Acknowledgement:</strong> AI tools were used as a learning and debugging partner throughout TM2213 — specifically to verify Jetpack Compose syntax, refine Material 3 theming and animation modifiers, structure <code>NavHost</code>/<code>StateFlow</code>/Room/Retrofit/Firestore templates, troubleshoot AGP 9 + KSP + Room version errors, and format this single-file e-Portfolio HTML. All project integration, Firebase/API configuration, emulator testing, Database Inspector checks, GitHub deployment, screenshots, and VSR walkthrough recordings were performed and verified by me.
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>Muhammad Irfan Naufal Bin Zuridi (A211432)</strong> · TM2213 · Dr. Norizal · UKM (2026)
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:1rem;">
+        <a href="mailto:a211432@siswa.ukm.edu.my">Email</a>
+        <a href="https://github.com/a211432-naufal" target="_blank" rel="noopener">GitHub</a>
+        <a href="#profile">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged screenshot preview">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close preview">&times;</button>
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <script>
+    // Theme Toggle (defaults to Cyber-Commute Dark)
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById("themeToggle");
+      const icon = document.getElementById("themeIcon");
+      const text = document.getElementById("themeText");
+
+      function applyTheme(mode) {
+        root.setAttribute("data-theme", mode);
+        if (mode === "light") {
+          icon.textContent = "🌙";
+          text.textContent = "Dark";
+        } else {
+          icon.textContent = "☀️";
+          text.textContent = "Light";
+        }
+        try { localStorage.setItem("cc-portfolio-theme", mode); } catch (_) {}
+      }
+
+      let saved = "dark";
+      try { saved = localStorage.getItem("cc-portfolio-theme") || "dark"; } catch (_) {}
+      applyTheme(saved);
+
+      btn.addEventListener("click", () => {
+        applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      });
+    })();
+
+    // Graceful Image Fallback (no broken icon if a file is renamed/missing)
+    document.querySelectorAll(".shot-card img").forEach((img) => {
+      img.addEventListener("error", () => {
+        const box = img.parentElement;
+        img.style.display = "none";
+        if (!box.querySelector(".img-fallback")) {
+          const msg = document.createElement("div");
+          msg.className = "img-fallback";
+          msg.style.cssText = "padding:1.25rem;text-align:center;font-size:0.8rem;color:#94a3b8;";
+          msg.textContent = "Image not found: " + img.getAttribute("src");
+          box.appendChild(msg);
+        }
+      });
+    });
+
+    // Click-to-Zoom Lightbox for Screenshots
+    (function () {
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lightboxImg");
+      const lbCap = document.getElementById("lightboxCaption");
+      const closeBtn = document.getElementById("lightboxClose");
+
+      function closeLb() {
+        lb.classList.remove("open");
+        lbImg.src = "";
+      }
+
+      document.querySelectorAll(".shot-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const img = card.querySelector("img");
+          if (!img || img.style.display === "none") return;
+          const cap = card.querySelector("figcaption");
+          lbImg.src = img.src;
+          lbImg.alt = img.alt;
+          lbCap.textContent = cap ? cap.innerText.replace(/\n/g, " — ") : img.alt;
+          lb.classList.add("open");
+        });
+      });
+
+      closeBtn.addEventListener("click", closeLb);
+      lb.addEventListener("click", (e) => { if (e.target === lb) closeLb(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLb(); });
+    })();
+
+    // Active Navigation Highlight on Scroll
+    (function () {
+      const navLinks = Array.from(document.querySelectorAll(".nav-links a"));
+      const sections = navLinks
+        .map((a) => document.querySelector(a.getAttribute("href")))
+        .filter(Boolean);
+
+      if (!("IntersectionObserver" in window)) return;
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const id = "#" + entry.target.id;
+            navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === id));
+          });
+        },
+        { rootMargin: "-35% 0px -55% 0px" }
+      );
+      sections.forEach((s) => obs.observe(s));
+    })();
+  </script>
+</body>
+</html>
